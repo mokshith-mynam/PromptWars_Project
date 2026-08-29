@@ -1,0 +1,1 @@
+const nextJest = require("next/jest");\n\nconst createJestConfig = nextJest({\n  dir: "./",\n});\n\nconst customJestConfig = {\n  setupFilesAfterEnv: ["<rootDir>/jest.setup.js"],\n  testEnvironment: "jest-environment-jsdom",\n};\n\nmodule.exports = createJestConfig(customJestConfig);

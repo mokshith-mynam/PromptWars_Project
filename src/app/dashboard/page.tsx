@@ -126,6 +126,7 @@ export default function ParticipantDashboard() {
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input 
                   type="search" 
+                  aria-label="Search participants"
                   placeholder="Search by skills, name, or role..." 
                   className="pl-8" 
                   value={searchQuery}
@@ -140,7 +141,7 @@ export default function ParticipantDashboard() {
                     <div key={p.id} className="flex items-center justify-between p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors">
                       <div className="flex items-center gap-4">
                         <Avatar>
-                          <AvatarImage src={`https://i.pravatar.cc/150?img=${p.img}`} />
+                          <AvatarImage src={`https://i.pravatar.cc/150?img=${p.img}`} alt={`${p.name}'s profile picture`} />
                           <AvatarFallback>{p.name[0]}</AvatarFallback>
                         </Avatar>
                         <div>

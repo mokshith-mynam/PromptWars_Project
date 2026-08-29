@@ -35,15 +35,15 @@ export default function RootLayout({
         <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-background/40 backdrop-blur-xl supports-[backdrop-filter]:bg-background/30">
           <div className="container mx-auto flex h-16 items-center justify-between px-4">
             {/* Brand */}
-            <a href="/" className="flex gap-2 items-center font-bold text-xl tracking-tight group">
-              <span className="text-primary group-hover:scale-110 transition-transform inline-block">✦</span>
+            <a href="/" aria-label="Go to homepage" className="flex gap-2 items-center font-bold text-xl tracking-tight group">
+              <span className="text-primary group-hover:scale-110 transition-transform inline-block" aria-hidden="true">✦</span>
               <span className="bg-gradient-to-r from-primary to-purple-300 bg-clip-text text-transparent">
                 EventPlatform
               </span>
             </a>
 
             {/* Nav links */}
-            <nav className="flex gap-6 text-sm font-medium">
+            <nav aria-label="Main Navigation" className="flex gap-6 text-sm font-medium">
               {[
                 { href: "/dashboard", label: "Dashboard" },
                 { href: "/judging",   label: "Judging"   },
@@ -53,11 +53,12 @@ export default function RootLayout({
                 <a
                   key={href}
                   href={href}
+                  aria-label={`Navigate to ${label}`}
                   className="relative text-muted-foreground transition-colors hover:text-primary group"
                 >
                   {label}
                   {/* Animated underline */}
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" aria-hidden="true" />
                 </a>
               ))}
             </nav>
