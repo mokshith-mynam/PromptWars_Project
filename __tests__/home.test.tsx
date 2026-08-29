@@ -1,1 +1,11 @@
-import { render, screen } from "@testing-library/react";\nimport Home from "../src/app/page";\nimport "@testing-library/jest-dom";\n\ndescribe("Home", () => {\n  it("renders a heading", () => {\n    render(<Home />);\n    const headings = screen.getAllByRole("heading");\n    expect(headings.length).toBeGreaterThan(0);\n  });\n});
+import { render, screen } from "@testing-library/react";
+import Home from "../src/app/page";
+import "@testing-library/jest-dom";
+
+describe("Home", () => {
+  it("renders a heading", () => {
+    render(<Home />);
+    const headings = screen.getAllByRole("heading");
+    expect(headings.length).toBeGreaterThan(0);
+  });
+});

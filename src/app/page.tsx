@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { ArrowRight, Trophy, Users, Calendar, QrCode } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -12,12 +12,12 @@ const containerVariants = {
   }
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
 };
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, scale: 0.8 },
   show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 120, damping: 12 } },
   hover: { scale: 1.05, translateY: -10, transition: { type: "spring", stiffness: 300 } }

@@ -42,11 +42,9 @@ export default function ParticipantDashboard() {
         </div>
         
         <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="default" className="shadow-lg shadow-primary/20 shrink-0">
-              <QrCode className="mr-2 h-4 w-4" />
-              View Check-in QR
-            </Button>
+          <DialogTrigger render={<Button variant="default" className="shadow-lg shadow-primary/20 shrink-0" />}>
+            <QrCode className="mr-2 h-4 w-4" />
+            View Check-in QR
           </DialogTrigger>
           <DialogContent className="sm:max-w-md flex flex-col items-center justify-center p-8">
             <DialogHeader className="text-center w-full">
@@ -135,13 +133,13 @@ export default function ParticipantDashboard() {
               </div>
               
               <div className="space-y-4">
-                {filteredParticipants.length > 0 ? filteredParticipants.map((p) => {
+                {filteredParticipants.length > 0 ? filteredParticipants.map((p, idx) => {
                   const isInvited = invited.includes(p.id);
                   return (
                     <div key={p.id} className="flex items-center justify-between p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors">
                       <div className="flex items-center gap-4">
                         <Avatar>
-                          <AvatarImage src={`https://i.pravatar.cc/150?img=${p.img}`} alt={`${p.name}'s profile picture`} />
+                          <AvatarImage src={`https://i.pravatar.cc/150?img=${(idx % 70) + 1}`} alt={`${p.name}'s profile picture`} />
                           <AvatarFallback>{p.name[0]}</AvatarFallback>
                         </Avatar>
                         <div>
