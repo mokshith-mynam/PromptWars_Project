@@ -24,7 +24,7 @@ const cardVariants = {
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.1, type: "spring", stiffness: 120, damping: 14 },
+    transition: { delay: i * 0.1, type: "spring" as const, stiffness: 120, damping: 14 },
   }),
 };
 
@@ -88,7 +88,7 @@ export default function JudgingPortal() {
             className="bg-primary h-full rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
-            transition={{ type: "spring", stiffness: 60, damping: 20 }}
+            transition={{ type: "spring" as const, stiffness: 60, damping: 20 }}
           />
         </div>
       </div>
@@ -148,10 +148,8 @@ export default function JudgingPortal() {
                         else setOpenId(sub.id);
                       }}
                     >
-                      <DialogTrigger asChild>
-                        <Button className="w-full">
-                          <ClipboardCheck className="mr-2 h-4 w-4" /> Evaluate Submission
-                        </Button>
+                      <DialogTrigger render={<Button className="w-full" />}>
+                        <ClipboardCheck className="mr-2 h-4 w-4" /> Evaluate Submission
                       </DialogTrigger>
                       <DialogContent className="sm:max-w-[460px]">
                         <DialogHeader>

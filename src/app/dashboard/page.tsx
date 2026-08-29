@@ -42,11 +42,9 @@ export default function ParticipantDashboard() {
         </div>
         
         <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="default" className="shadow-lg shadow-primary/20 shrink-0">
-              <QrCode className="mr-2 h-4 w-4" />
-              View Check-in QR
-            </Button>
+          <DialogTrigger render={<Button variant="default" className="shadow-lg shadow-primary/20 shrink-0" />}>
+            <QrCode className="mr-2 h-4 w-4" />
+            View Check-in QR
           </DialogTrigger>
           <DialogContent className="sm:max-w-md flex flex-col items-center justify-center p-8">
             <DialogHeader className="text-center w-full">
