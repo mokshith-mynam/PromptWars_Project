@@ -13,7 +13,7 @@ const rowVariants = {
   show: (i: number) => ({
     opacity: 1,
     x: 0,
-    transition: { delay: i * 0.08, type: "spring", stiffness: 120, damping: 14 },
+    transition: { delay: i * 0.08, type: "spring" as const, stiffness: 120, damping: 14 },
   }),
   exit: { opacity: 0, x: 20, transition: { duration: 0.2 } },
 };
@@ -90,7 +90,7 @@ export default function LeaderboardPage() {
               <motion.div
                 className="bg-primary h-full rounded-full"
                 animate={{ width: `${progress}%` }}
-                transition={{ type: "spring", stiffness: 60, damping: 20 }}
+                transition={{ type: "spring" as const, stiffness: 60, damping: 20 }}
               />
             </div>
           </CardContent>

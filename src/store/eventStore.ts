@@ -18,6 +18,7 @@ export interface Participant {
   skills: string[];
   checkIn: CheckInStatus;
   teamId?: string;
+  img?: string;
 }
 
 export interface Announcement {

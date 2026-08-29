@@ -14,13 +14,13 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
+  show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 100, damping: 15 } }
 };
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.8 },
-  show: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 120, damping: 12 } },
-  hover: { scale: 1.05, translateY: -10, transition: { type: "spring", stiffness: 300 } }
+  show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 120, damping: 12 } },
+  hover: { scale: 1.05, translateY: -10, transition: { type: "spring" as const, stiffness: 300 } }
 };
 
 export default function Home() {
