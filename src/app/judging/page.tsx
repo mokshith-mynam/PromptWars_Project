@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { CheckCircle2, AlertCircle, Link as LinkIcon, Star, ClipboardCheck } from "lucide-react";
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { useEventStore } from "@/store/eventStore";
 
-const cardVariants = {
+const cardVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: (i: number) => ({
     opacity: 1,
@@ -148,10 +148,8 @@ export default function JudgingPortal() {
                         else setOpenId(sub.id);
                       }}
                     >
-                      <DialogTrigger asChild>
-                        <Button className="w-full">
-                          <ClipboardCheck className="mr-2 h-4 w-4" /> Evaluate Submission
-                        </Button>
+                      <DialogTrigger render={<Button className="w-full" />}>
+                        <ClipboardCheck className="mr-2 h-4 w-4" /> Evaluate Submission
                       </DialogTrigger>
                       <DialogContent className="sm:max-w-[460px]">
                         <DialogHeader>
